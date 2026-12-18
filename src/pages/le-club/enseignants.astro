@@ -1,46 +1,39 @@
 ---
+import Hero from "../../components/Hero.astro";
+import Section from "../../components/Section.astro";
 import MainLayout from "../../layouts/Layout.astro";
 ---
 
 <MainLayout title="Les Enseignants – CAPO Judo Limoges">
-    <section class="hero small-hero">
-        <div class="container">
-            <h1>Les Enseignants du CAPO Judo Limoges</h1>
-            <p>Un encadrement qualifié et passionné pour accompagner chaque judoka.</p>
+    <Hero title="Les Enseignants du CAPO Judo Limoges" subtitle="Un encadrement qualifié et passionné pour accompagner chaque judoka." small />
+    <Section>
+        <h2>Enseignants licenciés au club</h2>
+        <div class="grades-group">
+            <h3>5ème Dan</h3>
+            <ul>
+                <li><strong>Gérard SPESSOTTO</strong></li>
+            </ul>
         </div>
-    </section>
-    <section class="section">
-        <div class="container">
-            <h2>Enseignants licenciés au club</h2>
-            <div class="grades-group">
-                <h3>5ème Dan</h3>
-                <ul>
-                    <li><strong>Gérard SPESSOTTO</strong></li>
-                </ul>
-            </div>
-            <div class="grades-group">
-                <h3>4ème Dan</h3>
-                <ul>
-                    <li><strong>Laurent MOREAU</strong></li>
-                </ul>
-            </div>
-            <div class="grades-group">
-                <h3>1er Dan</h3>
-                <ul>
-                    <li><strong>Maxime VANONI</strong></li>
-                </ul>
-            </div>
+        <div class="grades-group">
+            <h3>4ème Dan</h3>
+            <ul>
+                <li><strong>Laurent MOREAU</strong></li>
+            </ul>
         </div>
-    </section>
-    <section class="section section-alt">
-        <div class="container">
-            <h2>Enseignants non licenciés au club</h2>
-            <div class="grades-group">
-                <h3>2ème Dan</h3>
-                <ul>
-                    <li><strong>Loukkhit ROUX</strong></li>
-                </ul>
-            </div>
+        <div class="grades-group">
+            <h3>1er Dan</h3>
+            <ul>
+                <li><strong>Maxime VANONI</strong></li>
+            </ul>
         </div>
-    </section>
+    </Section>
+    <Section alt>
+        <h2>Enseignants non licenciés au club</h2>
+        <div class="grades-group">
+            <h3>2ème Dan</h3>
+            <ul>
+                <li><strong>Loukkhit ROUX</strong></li>
+            </ul>
+        </div>
+    </Section>
 </MainLayout>

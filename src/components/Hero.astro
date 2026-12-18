@@ -1,9 +1,11 @@
 ---
+interface Props { title: string; subtitle?: string; small?: boolean; }
+
 const { title, subtitle, small = false } = Astro.props;
 ---
 
 <section class={`hero ${small ? "small-hero" : ""}`}>
-    <div class="hero-content">
+    <div class="container hero-content">
         <h1>{title}</h1>
         {subtitle && <p>{subtitle}</p>}
         <slot />

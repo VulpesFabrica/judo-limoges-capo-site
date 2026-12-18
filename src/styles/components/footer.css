@@ -10,16 +10,19 @@
     gap: 2rem;
 }
 
-.footer a,
-.address-link {
+.footer a {
     color: var(--color-accent);
-    text-decoration: none;
+    text-decoration: underline;
     font-weight: 500;
 }
 
-.footer a:hover,
-.address-link:hover {
-    text-decoration: underline;
+.footer h2 {
+    font-size: 1.2rem;
+}
+
+.footer nav a {
+    display: inline-block;
+    padding-block: 0.4rem;
 }
 
 .footer img {

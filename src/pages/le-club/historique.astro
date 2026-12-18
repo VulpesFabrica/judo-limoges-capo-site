@@ -1,18 +1,15 @@
 ---
+import Hero from "../../components/Hero.astro";
+import Section from "../../components/Section.astro";
 import MainLayout from "../../layouts/Layout.astro";
 ---
 
 <MainLayout title="Historique – CAPO Judo Limoges">
-    <section class="hero small-hero">
-        <div class="container">
-            <h1>Historique du CAPO Judo Limoges</h1>
-            <p>Plus de 60 ans d’histoire au service du judo à Limoges.</p>
-        </div>
-    </section>
-    <section class="section">
-        <div class="container timeline">
+    <Hero title="Historique du CAPO Judo Limoges" subtitle="Plus de 60 ans d’histoire au service du judo à Limoges." small />
+    <Section>
+        <div class="timeline">
             <div class="timeline-item">
-                <div class="timeline-year">1961</div>
+                <h2 class="timeline-year">1961</h2>
                 <div class="timeline-content">
                     <p>
                         Un groupe d’élèves de <strong>René AMET</strong> crée le CAPO section Judo,
@@ -28,7 +25,7 @@ import MainLayout from "../../layouts/Layout.astro";
                 </div>
             </div>
             <div class="timeline-item">
-                <div class="timeline-year">Années suivantes</div>
+                <h2 class="timeline-year">Années suivantes</h2>
                 <div class="timeline-content">
                     <p>
                         <strong>Roland LACOUR</strong> et <strong>Jean Pierre GOUJAUD</strong>
@@ -41,7 +38,7 @@ import MainLayout from "../../layouts/Layout.astro";
                 </div>
             </div>
             <div class="timeline-item">
-                <div class="timeline-year">1994</div>
+                <h2 class="timeline-year">1994</h2>
                 <div class="timeline-content">
                     <p>
                         En parallèle du club, Roland s’occupe du Judo SNCF (USCF)
@@ -51,7 +48,7 @@ import MainLayout from "../../layouts/Layout.astro";
                 </div>
             </div>
             <div class="timeline-item">
-                <div class="timeline-year">1996</div>
+                <h2 class="timeline-year">1996</h2>
                 <div class="timeline-content">
                     <p>
                         Roland devient Président du Comité Haute-Vienne Judo
@@ -65,7 +62,7 @@ import MainLayout from "../../layouts/Layout.astro";
                 </div>
             </div>
             <div class="timeline-item">
-                <div class="timeline-year">Commission Nationale</div>
+                <h2 class="timeline-year">Commission Nationale</h2>
                 <div class="timeline-content">
                     <p>
                         L’ancien président Pfeifer demande à Roland d’intégrer
@@ -74,7 +71,7 @@ import MainLayout from "../../layouts/Layout.astro";
                 </div>
             </div>
             <div class="timeline-item">
-                <div class="timeline-year">2009</div>
+                <h2 class="timeline-year">2009</h2>
                 <div class="timeline-content">
                     <p>
                         Roland LACOUR passe le relais à
@@ -84,7 +81,7 @@ import MainLayout from "../../layouts/Layout.astro";
                 </div>
             </div>
             <div class="timeline-item">
-                <div class="timeline-year">Décembre 2022</div>
+                <h2 class="timeline-year">Décembre 2022</h2>
                 <div class="timeline-content">
                     <p>
                         <strong>Roland LACOUR</strong>
@@ -98,5 +95,5 @@ import MainLayout from "../../layouts/Layout.astro";
                 </div>
             </div>
         </div>
-    </section>
+    </Section>
 </MainLayout>

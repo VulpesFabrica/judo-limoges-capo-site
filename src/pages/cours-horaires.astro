@@ -11,37 +11,38 @@ import Section from "../components/Section.astro";
         small={true}
     />
     <Section>
-        <div class="table-wrapper">
+        <div class="table-wrapper" role="region" aria-labelledby="horaires" tabindex="0">
             <table class="schedule-table">
+                <caption id="horaires">Créneaux par catégorie et par dojo</caption>
                 <thead>
                 <tr>
-                    <th>Catégorie</th>
-                    <th>Jour</th>
-                    <th>Horaire</th>
-                    <th>Lieu</th>
+                    <th scope="col">Catégorie</th>
+                    <th scope="col">Jour</th>
+                    <th scope="col">Horaire</th>
+                    <th scope="col">Lieu</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr>
-                    <td>Jusqu’à Benjamins</td>
+                    <th scope="row">Jusqu’à Benjamins</th>
                     <td>Mardi et Vendredi</td>
                     <td>17h45 à 18h45</td>
                     <td>Dojo Locarno</td>
                 </tr>
                 <tr>
-                    <td>Minimes et plus</td>
+                    <th scope="row">Minimes et plus</th>
                     <td>Mardi et Vendredi</td>
                     <td>18h45 à 20h15</td>
                     <td>Dojo Locarno</td>
                 </tr>
                 <tr>
-                    <td>Réservé aux élèves de l’école</td>
+                    <th scope="row">Réservé aux élèves de l’école</th>
                     <td>Jeudi</td>
                     <td>14h00 à 15h15</td>
                     <td>Dojo Mas Eloi</td>
                 </tr>
                 <tr>
-                    <td>Baby Judo</td>
+                    <th scope="row">Baby Judo</th>
                     <td>Mercredi</td>
                     <td>10h00 à 10h45</td>
                     <td>Dojo Locarno</td>

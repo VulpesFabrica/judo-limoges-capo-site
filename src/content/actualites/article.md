@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Aucune ZZZ pour le moment"
 date: "2026-03-29"
 excerpt: "Les actualités du club seront publiées prochainement."

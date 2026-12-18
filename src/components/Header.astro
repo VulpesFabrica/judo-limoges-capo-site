@@ -1,18 +1,25 @@
 ---
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+    { href: "/le-club", label: "Le club" },
+    { href: "/cours-horaires", label: "Horaires" },
+    { href: "/actualites", label: "Actualités" },
+    { href: "/contact", label: "Nous contacter" },
+];
 ---
 
 <header class="header">
     <div class="container header-inner">
-        <a href="/" class="logo">
-            <img src="/images/logo-capo.png" alt="CAPO Judo Limoges" />
+        <a href="/" class="logo" aria-current={path === "/" ? "page" : undefined}>
+            <img src="/images/logo-capo.png" alt="Accueil – CAPO Judo Limoges" />
         </a>
-        <nav class="nav">
-            <a href="/le-club">Le club</a>
-            <a href="/cours-horaires">Horaires</a>
-            <a href="/actualites">Actualités</a>
+        <nav class="nav" aria-label="Principale">
+            {links.map(({ href, label }) => (
+                <a href={href} class:list={{ "btn-primary": href === "/contact" }}
+                   aria-current={path === href ? "page" : path.startsWith(href + "/") ? "location" : undefined}>
+                    {label}
+                </a>
+            ))}
         </nav>
-        <a href="/contact" class="btn-primary header-cta">
-            Nous contacter
-        </a>
     </div>
 </header>

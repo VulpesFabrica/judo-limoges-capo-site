@@ -6,7 +6,8 @@ import Card from "../../components/Card.astro";
 import { formatDateFR } from "../../utils/date";
 
 import {type CollectionEntry, getCollection} from "astro:content";
-const posts: CollectionEntry<"actualites">[] = await getCollection("actualites");
+const posts: CollectionEntry<"actualites">[] = await getCollection("actualites", ({ data }) => !data.draft);
+posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
 <MainLayout title="Actualités – CAPO Judo Limoges">
@@ -23,76 +24,45 @@ const posts: CollectionEntry<"actualites">[] = await getCollection("actualites")
             </p>
         </div>
 
-<!--<pre>{JSON.stringify(posts, null, 2)}</pre>-->
-
-        {posts.length === 0 ? (
-            <div class="grid-2">
+        <div class="grid-2">
+            {posts.map(post => (
                 <Card>
                     <div class="card-content">
-                        <h3>Rapport de l'assemblée générale 2026</h3>
-                        <p>Assemblée Générale de la section JUDO du CAPO, le Vendredi 19 juin 2026</p>
+                        <h3>{post.data.title}</h3>
+                        <p>{post.data.excerpt}</p>
                     </div>
-                    <a href="/pdf/rapport-ag-2026.pdf" target="_blank" rel="noopener" class="actualites-link">
-                        Rapport de l'assemblée générale 2026
-                    </a>
                     <div class="card-footer">
-                        <small class="date">
-                            2026-06-19
-                        </small>
+                        <time class="date" datetime={post.data.date.toISOString()}>
+                            {formatDateFR(post.data.date)}
+                        </time>
+                        <a href={`/actualites/${post.id}`}>Lire « {post.data.title} »</a>
                     </div>
                 </Card>
-                <Card>
-                    <div class="card-content">
-                        <h3>Challenge club 2025/2026</h3>
-                        <p>Challenge du club pour 2025/2026</p>
-                        <br>
-                    </div>
-                    <a href="/pdf/challenge-club-2026-2027.pdf" target="_blank" rel="noopener" class="actualites-link">
-                        Challenge club 2025/2026
-                    </a>
-                    <div class="card-footer">
-                        <small class="date">
-                            2026-06-19
-                        </small>
-                    </div>
-                </Card>
-                <!--<Card>-->
-                <!--    <div class="card-content">-->
-                <!--        <h3>Historique - Rapport de l'assemblée générale</h3>-->
-                <!--        <p>Historique des assemblées générales de la section JUDO du CAPO</p>-->
-                <!--    </div>-->
-                <!--    <a href="/pdf/rapport-ag-2026.pdf" target="_blank" rel="noopener">-->
-                <!--        Rapport de l'assemblée générale 2024-->
-                <!--    </a>-->
-                <!--    <a href="/pdf/rapport-ag-2026.pdf" target="_blank" rel="noopener">-->
-                <!--        Rapport de l'assemblée générale 2023-->
-                <!--    </a>-->
-                <!--    <div class="card-footer">-->
-                <!--        <small class="date">-->
-                <!--            2026-06-19-->
-                <!--        </small>-->
-                <!--    </div>-->
-                <!--</Card>-->
-            </div>
-        ) : (
-            <div class="grid-2">
-                {posts.map(post => (
-                    <Card>
-                        <div class="card-content">
-                            <h3>{post.data.title}</h3>
-                            <p>{post.data.excerpt}</p>
-                        </div>
-                        <div class="card-footer">
-                            <small class="date">
-                                {formatDateFR(post.data.date)}
-                            </small>
-                            <!--<a href={`/actualites/${post.slug}`} class="btn-primary">-->
-                            <!--    Lire l'article-->
-                            <!--</a>-->
-                        </div>
-                    </Card>
-                ))}
-            </div>
-        )}
+            ))}
+            <Card>
+                <div class="card-content">
+                    <h3>Rapport de l'assemblée générale 2026</h3>
+                    <p>Assemblée Générale de la section JUDO du CAPO, le Vendredi 19 juin 2026</p>
+                </div>
+                <a href="/pdf/rapport-ag-2026.pdf" class="actualites-link">
+                    Rapport de l'assemblée générale 2026 (PDF)
+                </a>
+                <div class="card-footer">
+                    <time class="date" datetime="2026-06-19">19 juin 2026</time>
+                </div>
+            </Card>
+            <Card>
+                <div class="card-content">
+                    <h3>Challenge club 2025/2026</h3>
+                    <p>Challenge du club pour 2025/2026</p>
+                </div>
+                <a href="/pdf/challenge-club-2026-2027.pdf" class="actualites-link">
+                    Challenge club 2025/2026 (PDF)
+                </a>
+                <div class="card-footer">
+                    <time class="date" datetime="2026-06-19">19 juin 2026</time>
+                </div>
+            </Card>
+        </div>
     </Section>
 </MainLayout>

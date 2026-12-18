@@ -1,18 +1,19 @@
 ---
-import {type CollectionEntry, getCollection} from "astro:content";
+import {type CollectionEntry, getCollection, render} from "astro:content";
 import MainLayout from "../../layouts/Layout.astro";
 import Hero from "../../components/Hero.astro";
 import Section from "../../components/Section.astro";
 import {formatDateFR} from "../../utils/date";
 
 export async function getStaticPaths() {
-    const posts: CollectionEntry<"actualites">[] = await getCollection("actualites");
+    const posts: CollectionEntry<"actualites">[] = await getCollection("actualites", ({ data }) => !data.draft);
     return posts.map(post => ({
-        params: { slug: post.data },
+        params: { slug: post.id },
         props: { post }
     }));
 }
 const { post } = Astro.props;
+const { Content } = await render(post);
 ---
 
 <MainLayout title={post.data.title}>
@@ -24,7 +25,7 @@ const { post } = Astro.props;
     <Section>
         <div class="article-wrapper">
             <article class="article-content">
-                <Fragment set:html={post.body} />
+                <Content />
             </article>
             <a href="/actualites" class="btn-primary back-btn">
                 ← Retour aux actualités

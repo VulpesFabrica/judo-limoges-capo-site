@@ -1,0 +1,51 @@
+---
+const fees = [
+    { group: "Locarno", label: "1 adhérent", fee: 97, licence: 46, membership: 10, discount: 0, total: 153, payments: [60, 35, 34, 34] },
+    { group: "Locarno", label: "2 adhérents", fee: 176, licence: 92, membership: 20, discount: 19, total: 288, payments: [120, 56, 56, 56] },
+    { group: "Locarno", label: "3 adhérents", fee: 254, licence: 138, membership: 30, discount: 37, total: 423, payments: [180, 81, 81, 81] },
+    { group: "Locarno", label: "4 adhérents et plus", fee: 331, licence: 184, membership: 40, discount: 57, total: 555, payments: [180, 125, 125, 125] },
+    { group: "Locarno SNCF", label: "1 adhérent", fee: 88, licence: 46, membership: 10, discount: 9, total: 144, payments: [60, 28, 28, 28] },
+    { group: "Locarno SNCF", label: "2 adhérents", fee: 167, licence: 92, membership: 20, discount: 24, total: 279, payments: [120, 53, 53, 53] },
+    { group: "Locarno SNCF", label: "3 adhérents", fee: 231, licence: 138, membership: 30, discount: 52, total: 399, payments: [180, 73, 73, 73] },
+    { group: "Mas Eloi", label: "1 adhésion", fee: 6, licence: 46, membership: 10, discount: 91, total: 62, payments: [62, 0, 0, 0] },
+    { group: "Mas Eloi", label: "2 adhésions", fee: 10, licence: 92, membership: 20, discount: 166, total: 122, payments: [122, 0, 0, 0] },
+    { group: "Mas Eloi", label: "3 adhésions", fee: 15, licence: 138, membership: 30, discount: 239, total: 183, payments: [183, 0, 0, 0] },
+];
+const tables = [
+    {
+        id: "cotisations",
+        title: "Détail des cotisations",
+        columns: ["Cotisation judo", "Licence", "Adhésion CAPO Omnisports", "Remise", "Total"],
+        amounts: fees.map(row => [row.fee, row.licence, row.membership, row.discount, row.total]),
+    },
+    {
+        id: "echeances",
+        title: "Paiement échelonné",
+        columns: ["À l’inscription", "Octobre", "Novembre", "Décembre"],
+        amounts: fees.map(row => row.payments),
+    },
+];
+---
+
+<p>Les tarifs du dojo Mas Eloi sont réservés aux élèves de l’école.</p>
+{tables.map(({ id, title, columns, amounts }) => (
+    <div class="table-wrapper" role="region" aria-labelledby={id} tabindex="0">
+        <table class="schedule-table">
+            <caption id={id}>{title}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Dojo et formule</th>
+                    {columns.map(column => <th scope="col">{column}</th>)}
+                </tr>
+            </thead>
+            <tbody>
+                {fees.map((row, index) => (
+                    <tr>
+                        <th scope="row">{row.group} – {row.label}</th>
+                        {amounts[index].map(value => <td>{value} €</td>)}
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    </div>
+))}

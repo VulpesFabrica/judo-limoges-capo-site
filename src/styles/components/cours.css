@@ -1,5 +1,7 @@
 .table-wrapper {
     overflow-x: auto;
+    overflow-wrap: normal;
+    padding-bottom: 0.5rem;
 }
 
 .schedule-table {
@@ -12,16 +14,25 @@
 
 .schedule-table th,
 .schedule-table td {
-    padding: 14px;
+    padding: clamp(0.5rem, 1.5vw, 0.875rem);
     text-align: left;
     border-bottom: 1px solid #eee;
 }
 
-.schedule-table th {
+.schedule-table thead th {
     background: var(--color-primary);
     color: white;
 }
 
 .schedule-table tr:hover {
     background: var(--color-bg-soft);
+}
+.schedule-table caption {
+    text-align: left;
+    font-weight: 700;
+    padding-block: 1rem;
+}
+
+.schedule-table td {
+    font-variant-numeric: tabular-nums;
 }

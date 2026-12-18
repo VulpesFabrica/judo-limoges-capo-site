@@ -30,8 +30,9 @@ const { title, pageClass = "" } = Astro.props;
 	<title>{title}</title>
 </head>
 <body class={`site ${pageClass}`}>
+	<a class="skip-link" href="#contenu">Aller au contenu</a>
 	<Header />
-	<main class="site-main">
+	<main id="contenu" class="site-main" tabindex="-1">
 		<slot />
 	</main>
 	<Footer />

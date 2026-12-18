@@ -1,28 +1,30 @@
 .hero {
     background: var(--color-primary);
     color: white;
-    padding: 6rem 0;
+    padding-block: clamp(2rem, 7vw, 6rem);
     text-align: center;
 }
 
-.hero-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.2rem;
+.small-hero {
+    padding-block: clamp(1.5rem, 5vw, 4rem);
 }
 
-.small-hero {
-    padding: 4rem 0;
+.hero-content {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+}
+
+.hero-content > * {
+    margin: 0;
 }
 
 .hero-address a {
     color: var(--color-accent);
-    text-decoration: none;
-    font-weight: 500;
+    font-weight: 600;
 }
 
-.hero-address a:hover {
-    text-decoration: underline;
+.logo-lg {
+    width: min(100%, 12.5rem);
+    border-radius: 12px;
 }

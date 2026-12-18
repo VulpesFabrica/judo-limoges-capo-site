@@ -5,11 +5,6 @@
 .doc-list a {
     color: var(--color-primary);
     font-weight: 600;
-    text-decoration: none;
-}
-
-.doc-list a:hover {
-    color: var(--color-accent);
 }
 
 .payment-list li {
