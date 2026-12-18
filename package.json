@@ -9,7 +9,6 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@netlify/identity": "^2.0.1",
     "astro": "7.4.7"
   }
 }
