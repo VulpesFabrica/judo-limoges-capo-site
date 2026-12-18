@@ -1,8 +1,62 @@
+.result-photo {
+    position: relative;
+    width: 100%;
+    cursor: zoom-in;
+    border-radius: 0.5rem;
+}
+
+.result-photo svg {
+    position: absolute;
+    bottom: 0.5rem;
+    right: 0.5rem;
+    width: 2.5rem;
+    padding: 0.5rem;
+    color: white;
+    background: var(--color-primary);
+    border-radius: 50%;
+}
+
 .result-img {
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: contain;
-    margin-top: auto;
     background: var(--color-bg-soft);
     border-radius: 0.5rem;
+}
+
+html:has(.photo-viewer[open]) {
+    overflow: hidden;
+}
+
+.photo-viewer {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: 94vw;
+    max-height: 96dvh;
+}
+
+.photo-viewer::backdrop {
+    background: rgb(0 0 0 / 82%);
+}
+
+.photo-viewer img {
+    width: auto;
+    max-height: calc(96dvh - 4rem);
+    margin-inline: auto;
+    border-radius: 0.5rem;
+}
+
+.photo-viewer button {
+    display: block;
+    margin: 0.5rem 0.5rem 0.5rem auto;
+    padding: 0.5rem 1rem;
+    min-height: 2.75rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: white;
+    color: var(--color-primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
 }

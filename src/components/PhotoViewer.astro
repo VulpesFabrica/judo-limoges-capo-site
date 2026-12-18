@@ -1,0 +1,28 @@
+<dialog class="photo-viewer" aria-label="Photo agrandie">
+    <form method="dialog">
+        <button type="submit">Fermer <span aria-hidden="true">×</span></button>
+    </form>
+</dialog>
+
+<script>
+    const viewer = document.querySelector<HTMLDialogElement>(".photo-viewer");
+    if (viewer && typeof viewer.showModal === "function") {
+        const photo = new Image();
+        viewer.append(photo);
+
+        for (const link of document.querySelectorAll<HTMLAnchorElement>(".result-photo")) {
+            link.setAttribute("aria-haspopup", "dialog");
+            link.addEventListener("click", event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                photo.alt = link.querySelector("img")?.alt ?? "";
+                photo.src = link.href;
+                viewer.showModal();
+            });
+        }
+
+        viewer.addEventListener("click", event => {
+            if (event.target === viewer) viewer.close();
+        });
+    }
+</script>
